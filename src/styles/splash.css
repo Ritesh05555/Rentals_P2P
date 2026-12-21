@@ -1,0 +1,131 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #181833 0%, #0b0b14 70%);
+}
+
+.splash-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: float 6s ease-in-out infinite;
+}
+
+.glow-1 {
+  width: 380px;
+  height: 380px;
+  background: #7c5cff;
+  top: 10%;
+  left: 12%;
+}
+
+.glow-2 {
+  width: 340px;
+  height: 340px;
+  background: #00d4ff;
+  bottom: 8%;
+  right: 12%;
+  animation-delay: -3s;
+}
+
+.splash-content {
+  position: relative;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.splash-logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--gradient);
+  box-shadow: 0 20px 60px rgba(124, 92, 255, 0.6);
+  animation: pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.splash-title {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.splash-title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: letterIn 0.5s ease forwards;
+}
+
+.splash-tagline {
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.4s forwards;
+}
+
+.splash-bar {
+  width: 190px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.splash-bar div {
+  height: 100%;
+  width: 0;
+  background: var(--gradient);
+  border-radius: 10px;
+  animation: fill 2.3s ease forwards 0.2s;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-15deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes letterIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(30px, -30px);
+  }
+}

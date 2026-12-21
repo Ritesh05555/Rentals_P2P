@@ -1,0 +1,137 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.auth-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.auth-hero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.auth-hero > p {
+  color: var(--muted);
+  max-width: 460px;
+  font-size: 1.05rem;
+}
+
+.auth-points {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+  color: #d5d7ea;
+}
+
+.auth-points li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 14px;
+  width: fit-content;
+}
+
+.auth-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.45;
+}
+
+.orb-a {
+  width: 320px;
+  height: 320px;
+  background: #7c5cff;
+  top: -80px;
+  left: -60px;
+}
+
+.orb-b {
+  width: 280px;
+  height: 280px;
+  background: #00d4ff;
+  bottom: -60px;
+  right: 10%;
+}
+
+.auth-panel {
+  display: grid;
+  place-items: center;
+  padding: 30px 5%;
+}
+
+.auth-card {
+  width: min(480px, 100%);
+  padding: 38px 34px;
+  animation: rise 0.6s ease both;
+}
+
+.auth-card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.auth-footer {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.auth-footer a {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-hero {
+    padding: 36px 7% 10px;
+  }
+
+  .auth-points {
+    display: none;
+  }
+
+  .auth-brand {
+    margin-bottom: 4px;
+  }
+}
