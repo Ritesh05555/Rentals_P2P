@@ -223,3 +223,31 @@
     animation-name: dropDownLeft;
   }
 }
+
+
+.post-btn {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(124, 92, 255, 0.4);
+}
+
+.post-btn:hover,
+.post-btn.open {
+  background: var(--gradient);
+  border-color: transparent;
+  filter: brightness(1.1);
+}
+
+.post-btn .chevron {
+  color: #fff;
+}
+
+.cat-menu-title {
+  padding: 8px 14px 6px;
+  font-size: 0.74rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}

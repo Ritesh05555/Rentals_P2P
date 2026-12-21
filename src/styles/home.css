@@ -292,3 +292,35 @@
     justify-content: flex-start;
   }
 }
+
+.filter-strip {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.filter-chip:hover {
+  transform: translateY(-2px);
+  background: var(--card-strong);
+}
+
+.filter-chip.active {
+  background: rgba(124, 92, 255, 0.25);
+  border-color: var(--primary);
+  font-weight: 600;
+}
