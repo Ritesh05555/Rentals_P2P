@@ -7,6 +7,18 @@ import { CATEGORIES, categoryMeta } from "../utils/constants";
 import { firstName } from "../utils/format";
 import "../styles/home.css";
 
+const LOCATIONS = [
+  "hyderabad",
+  "mumbai",
+  "chennai",
+  "manali",
+  "delhi",
+  "mohali",
+  "chandigarh",
+  "kharar",
+  "nizamabad",
+];
+
 export default function Home() {
   const { user } = useAuth();
   const [params] = useSearchParams();
@@ -17,6 +29,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [searching, setSearching] = useState(false);
+  const [location, setLocation] = useState("");
 
   const [showWelcome, setShowWelcome] = useState(
     () => sessionStorage.getItem("huba_welcome") === "1"
@@ -60,6 +73,11 @@ export default function Home() {
 
   const meta = categoryMeta(category);
   const hasFilters = Boolean(category || q);
+  const visibleListings = location
+    ? listings.filter(
+        (listing) => listing.city?.trim().toLowerCase() === location
+      )
+    : listings;
 
   const heading = q
     ? `Results for “${q}”`
@@ -122,9 +140,24 @@ export default function Home() {
       <section className="section-head">
         <div>
           <h2>{heading}</h2>
+          {category && (
+            <select
+              className="location-select"
+              aria-label="Filter items by location"
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+            >
+              <option value="">All 📍</option>
+              {LOCATIONS.map((city) => (
+                <option key={city} value={city}>
+                  {city.charAt(0).toUpperCase() + city.slice(1)}
+                </option>
+              ))}
+            </select>
+          )}
           <p className="muted">
             {loaded
-              ? `${listings.length} item${listings.length === 1 ? "" : "s"} found`
+              ? `${visibleListings.length} item${visibleListings.length === 1 ? "" : "s"} found`
               : "Loading items…"}
           </p>
         </div>
@@ -133,7 +166,7 @@ export default function Home() {
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      {loaded && !error && listings.length === 0 && (
+      {loaded && !error && visibleListings.length === 0 && (
         <div className="empty glass">
           <div className="empty-icon">🔎</div>
           <h3>Nothing found</h3>
@@ -149,7 +182,7 @@ export default function Home() {
       )}
 
       <div className="product-grid">
-        {listings.map((listing) => (
+        {visibleListings.map((listing) => (
           <ProductCard key={listing._id} listing={listing} />
         ))}
       </div>
