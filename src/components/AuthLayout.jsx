@@ -15,7 +15,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
           <span className="gradient-text">From anyone.</span>
         </h1>
         <p>
-          Cameras, cars, flats, tools and more, shared between people near you.
+          Vehicles, electronics, flats, more, shared between people near you.
         </p>
 
         <ul className="auth-points">
